@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Add Donor</h2>
+    <form method="POST">
+        Name: <input type="text" name="name"><br>
+        Email: <input type="email" name="email"><br>
+        Blood Group: <input type="text" name="blood_group"><br>
+        Last Donation (YYYY-MM-DD): <input type="text" name="last_donation"><br>
+        <button type="submit">Add Donor</button>
+    </form>
+
+    <h2>Donor List</h2>
+    <ul>
+        {% for donor in donors %}
+            <li>{{ donor.name }} - {{ donor.blood_group }} - {{ donor.email }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

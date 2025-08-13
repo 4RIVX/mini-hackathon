@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Schedule</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Add Camp</h2>
+    <form method="POST">
+        Date: <input type="date" name="date"><br>
+        Venue: <input type="text" name="venue"><br>
+        Organizer: <input type="text" name="organizer"><br>
+        <button type="submit">Add Camp</button>
+    </form>
+
+    <h2>Upcoming Camps</h2>
+    <ul>
+        {% for camp in camps %}
+            <li>{{ camp.date }} - {{ camp.venue }} - Organized by {{ camp.organizer }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+

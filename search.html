@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Donors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Search Donors by Blood Group</h2>
+    <form method="POST">
+        Blood Group: <input type="text" name="blood_group" placeholder="e.g. O+">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if donors %}
+        <h3>Results:</h3>
+        <ul>
+            {% for donor in donors %}
+                <li>{{ donor.name }} - {{ donor.blood_group }} - {{ donor.email }}</li>
+            {% endfor %}
+        </ul>
+    {% elif donors is not none %}
+        <p>No donors found for that blood group.</p>
+    {% endif %}
+</body>
+</html>
